@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Photobooth</title>
+  <meta name="description" content="Webcam photobooth with real-time filters and photo-strip collage. Vanilla JS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>Photobooth</h1>
+    <p>Pick a filter, hit the button, get a four-shot strip.</p>
+  </header>
+
+  <main class="layout">
+    <section class="booth" aria-label="Camera">
+      <div class="stage">
+        <canvas id="preview" width="640" height="480" aria-label="Live camera preview"></canvas>
+        <div id="countdown" class="countdown" aria-live="assertive"></div>
+        <div id="flash" class="flash"></div>
+        <div id="message" class="message" role="status">
+          <p id="messageText">Allow camera access to start.</p>
+          <button id="startBtn" class="btn">Start camera</button>
+        </div>
+      </div>
+
+      <div class="filters" id="filters" role="radiogroup" aria-label="Filters"></div>
+
+      <div class="controls">
+        <button id="snapBtn" class="btn snap" disabled>Take 4 photos</button>
+        <label class="toggle">
+          <input type="checkbox" id="mirror" checked />
+          Mirror
+        </label>
+      </div>
+      <p id="progress" class="progress" aria-live="polite"></p>
+    </section>
+
+    <section class="strip-panel" aria-label="Photo strip">
+      <div class="slot" aria-hidden="true"></div>
+      <div id="stripWrap" class="strip-wrap empty">
+        <canvas id="strip"></canvas>
+        <p class="empty-text">Your strip will show up here.</p>
+      </div>
+
+      <div class="frames" id="frames" role="radiogroup" aria-label="Strip colour"></div>
+
+      <div class="controls">
+        <button id="downloadBtn" class="btn" disabled>Download strip</button>
+        <button id="retakeBtn" class="btn ghost" disabled>Retake</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">Everything runs in your browser. No photo ever leaves your device.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
