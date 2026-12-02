@@ -4,7 +4,8 @@ A webcam photobooth that runs entirely in the browser. Pick a live filter, hit t
 
 Built with plain **JavaScript**, the **Canvas API** and **WebRTC**. No frameworks, no build step, no dependencies.
 
-![Photobooth screenshot](docs/screenshot.png)
+<img width="899" height="413" alt="image" src="https://github.com/user-attachments/assets/b8859a88-6834-4e73-9ae4-eaa3cba07b62" />
+
 
 ## Features
 
